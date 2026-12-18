@@ -3,6 +3,7 @@ class User < ApplicationRecord
   devise :database_authenticatable, :registerable, :rememberable, :validatable
 
   has_one :profile, dependent: :destroy
+  has_many :ideas, dependent: :destroy
 
   validates :name, presence: true, length: { maximum: 30 }
 end

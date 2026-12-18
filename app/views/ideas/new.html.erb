@@ -1,0 +1,47 @@
+<% content_for(:title, "投稿案を作る｜BuzzPilot") %>
+<div class="max-w-xl mx-auto bg-white rounded-xl border border-slate-200 p-8">
+  <h1 class="text-2xl font-bold mb-2 text-center">投稿案を作る</h1>
+  <p class="text-sm text-slate-600 text-center mb-6">発信したいテーマを1つ入れてください。</p>
+
+  <% if current_user.profile.nil? %>
+    <div class="rounded-md bg-amber-50 border border-amber-200 px-4 py-3 text-sm text-amber-800 mb-6">
+      発信プロフィールを登録すると、あなたのジャンルや口調に合わせた投稿案になります。
+      <%= link_to "登録する", new_profile_path, class: "underline font-semibold" %>
+    </div>
+  <% end %>
+
+  <%= form_with model: @idea, class: "space-y-5" do |f| %>
+    <%= render "shared/error_messages", object: @idea %>
+
+    <div>
+      <%= f.label :title, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_field :title, autofocus: true, maxlength: 100, placeholder: "例：宅建に3ヶ月で合格した勉強法", class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+
+    <div>
+      <%= f.label :memo, class: "block text-sm font-medium mb-1" do %>
+        <%= Idea.human_attribute_name(:memo) %><span class="text-slate-500 font-normal">（任意）</span>
+      <% end %>
+      <%= f.text_area :memo, rows: 4, maxlength: 1000, placeholder: "伝えたいポイントや、入れたい具体例など", class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+
+    <fieldset>
+      <legend class="block text-sm font-medium mb-1"><%= Idea.human_attribute_name(:platforms) %></legend>
+      <div class="flex gap-6">
+        <%= f.collection_check_boxes :platforms, Idea::PLATFORMS, :itself, ->(platform) { Idea.platform_label(platform) } do |b| %>
+          <label class="flex items-center gap-2">
+            <%= b.check_box %>
+            <%= b.text %>
+          </label>
+        <% end %>
+      </div>
+    </fieldset>
+
+    <p class="text-xs text-slate-500 leading-relaxed">
+      入力した内容は、投稿案を作るためにAI（Google Gemini API）へ送信されます。
+      API経由で送ったデータはAIの学習には使われません。氏名や連絡先などの個人情報は入力しないでください。
+    </p>
+
+    <%= f.submit "保存する", class: "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
+  <% end %>
+</div>

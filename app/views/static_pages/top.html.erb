@@ -9,7 +9,7 @@
     テーマを入れるだけで、3つのSNSの「伸びやすい型」に沿った投稿文と動画台本をまとめて作ります。
   </p>
   <% if user_signed_in? %>
-    <%= link_to "投稿案を作る", root_path, class: "inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-lg shadow" %>
+    <%= link_to "投稿案を作る", new_idea_path, class: "inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-lg shadow" %>
   <% else %>
     <%= link_to "無料で始める", new_user_registration_path, class: "inline-block bg-indigo-600 hover:bg-indigo-700 text-white font-semibold px-8 py-3 rounded-lg shadow" %>
   <% end %>
