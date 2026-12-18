@@ -9,3 +9,12 @@ AllCops:
     - "node_modules/**/*"
     - "tmp/**/*"
     - "vendor/**/*"
+
+plugins:
+  - rubocop-rspec
+
+# リクエストスペックでは「ステータス」と「表示内容」をまとめて確認したいので緩める
+RSpec/MultipleExpectations:
+  Max: 3
+RSpec/ExampleLength:
+  Max: 15
