@@ -2,12 +2,17 @@ ja:
   activerecord:
     models:
       profile: 発信プロフィール
+      idea: テーマ
     attributes:
       profile:
         genre: ジャンル
         target: ターゲット
         tone: 口調
         user_id: ユーザー
+      idea:
+        title: テーマ
+        memo: 補足メモ
+        platforms: 対象SNS
   # enumの値ごとの日本語名（Profile.enum_label で使う）
   enums:
     profile:
@@ -22,3 +27,8 @@ ja:
       tone:
         polite: 丁寧
         casual: フランク
+    idea:
+      platform:
+        x: X
+        instagram: Instagram
+        tiktok: TikTok
