@@ -1,0 +1,28 @@
+<%= form_with model: profile, url: profile_path, method: (profile.persisted? ? :patch : :post), class: "space-y-5" do |f| %>
+  <%= render "shared/error_messages", object: profile %>
+
+  <div>
+    <%= f.label :genre, class: "block text-sm font-medium mb-1" %>
+    <%= f.select :genre, Profile.genre_options, {}, class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+  </div>
+
+  <div>
+    <%= f.label :target, class: "block text-sm font-medium mb-1" %>
+    <%= f.text_field :target, placeholder: "例：資格を取りたい20〜30代の会社員", class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    <p class="text-xs text-slate-500 mt-1">誰に届けたいかを100文字以内で書いてください</p>
+  </div>
+
+  <div>
+    <span class="block text-sm font-medium mb-1"><%= Profile.human_attribute_name(:tone) %></span>
+    <div class="flex gap-6">
+      <% Profile.tone_options.each do |label, value| %>
+        <label class="flex items-center gap-2">
+          <%= f.radio_button :tone, value %>
+          <%= label %>
+        </label>
+      <% end %>
+    </div>
+  </div>
+
+  <%= f.submit submit_label, class: "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
+<% end %>

@@ -1,0 +1,6 @@
+<% content_for(:title, "発信プロフィール登録｜BuzzPilot") %>
+<div class="max-w-md mx-auto bg-white rounded-xl border border-slate-200 p-8">
+  <h1 class="text-2xl font-bold mb-2 text-center">発信プロフィール登録</h1>
+  <p class="text-sm text-slate-600 text-center mb-6">AIが投稿案を作るときに使います。あとから変更できます。</p>
+  <%= render "form", profile: @profile, submit_label: "登録する" %>
+</div>

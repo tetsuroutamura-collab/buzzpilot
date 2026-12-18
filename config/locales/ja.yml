@@ -1,0 +1,24 @@
+ja:
+  activerecord:
+    models:
+      profile: 発信プロフィール
+    attributes:
+      profile:
+        genre: ジャンル
+        target: ターゲット
+        tone: 口調
+        user_id: ユーザー
+  # enumの値ごとの日本語名（Profile.enum_label で使う）
+  enums:
+    profile:
+      genre:
+        study: 資格・勉強
+        money: お金・投資
+        career: 仕事術・キャリア
+        beauty: 美容・健康
+        lifestyle: 料理・暮らし
+        entertainment: エンタメ
+        other: その他
+      tone:
+        polite: 丁寧
+        casual: フランク
