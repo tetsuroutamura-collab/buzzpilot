@@ -245,3 +245,11 @@
 ## 11. 画面遷移図
 
 Figma：https://www.figma.com/design/rgGpO0FYgvqJWJJ21MA5SV/BuzzPilot-%E7%94%BB%E9%9D%A2%E9%81%B7%E7%A7%BB%E5%9B%B3
+
+---
+
+## 12. ER図
+
+[ER図（画像）](docs/er_diagram.png)
+
+![ER図](docs/er_diagram.png)
