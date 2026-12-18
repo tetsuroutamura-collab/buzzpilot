@@ -1,0 +1,27 @@
+<% content_for(:title, "BuzzPilot｜1つのネタから3つのSNS向け投稿案を") %>
+
+<section class="text-center py-12">
+  <p class="text-sm font-semibold text-indigo-600 mb-3">副業クリエイターの発信アシスタント</p>
+  <h1 class="text-3xl md:text-4xl font-bold leading-tight mb-4">
+    1つのネタから、<br class="md:hidden">X・Instagram・TikTok<br>それぞれで伸びる投稿案を。
+  </h1>
+  <p class="text-slate-600 mb-8">
+    テーマを入れるだけで、3つのSNSの「伸びやすい型」に沿った投稿文と動画台本をまとめて作ります。
+  </p>
+  <%# ユーザー登録（#10）を入れたら、新規登録ページへのリンクにする %>
+  <span class="inline-block bg-indigo-600 text-white font-semibold px-8 py-3 rounded-lg shadow">無料で始める</span>
+</section>
+
+<section class="grid md:grid-cols-3 gap-4">
+  <% [
+    ["1", "テーマを入力", "動画にしたネタや、思いついたテーマを1つ入れます。"],
+    ["2", "3つの投稿案を受け取る", "X・Instagram・TikTok、それぞれの型に合わせた投稿案が届きます。"],
+    ["3", "結果を記録して改善", "投稿後の再生数やいいね数を記録して、伸びた型を見つけます。"]
+  ].each do |num, title, body| %>
+    <div class="bg-white rounded-xl border border-slate-200 p-6">
+      <div class="w-8 h-8 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center mb-3"><%= num %></div>
+      <h2 class="font-bold mb-2"><%= title %></h2>
+      <p class="text-sm text-slate-600"><%= body %></p>
+    </div>
+  <% end %>
+</section>
