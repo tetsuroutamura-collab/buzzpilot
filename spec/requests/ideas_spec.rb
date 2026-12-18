@@ -31,6 +31,40 @@ RSpec.describe "Ideas", type: :request do
       expect(user.ideas.last.platforms).to eq %w[x instagram]
     end
 
+    it "保存すると生成ジョブを登録し、結果画面へ移動する" do
+      post ideas_path, params: valid_params
+      idea = user.ideas.last
+      expect(GenerateDraftsJob).to have_been_enqueued.with(idea)
+      expect(response).to redirect_to(idea_path(idea))
+    end
+
+    it "一覧に自分のテーマだけが表示される" do
+      create(:idea, user: user, title: "自分のテーマ")
+      create(:idea, title: "他人のテーマ")
+      get ideas_path
+      expect(response.body).to include("自分のテーマ")
+      expect(response.body).not_to include("他人のテーマ")
+    end
+
+    it "生成中は読み込み中の表示になる" do
+      idea = create(:idea, user: user, status: :generating)
+      get idea_path(idea)
+      expect(response.body).to include("AIが投稿案を作っています")
+    end
+
+    it "完了していれば投稿案が表示される" do
+      idea = create(:idea, user: user, status: :completed)
+      create(:draft, idea: idea, platform: :x, body: "Xの本文です")
+      get idea_path(idea)
+      expect(response.body).to include("Xの本文です")
+    end
+
+    it "他人のテーマは見られない" do
+      other_idea = create(:idea)
+      get idea_path(other_idea)
+      expect(response).to have_http_status(:not_found)
+    end
+
     it "テーマが空だと保存できない" do
       post ideas_path, params: { idea: { title: "", platforms: [ "x" ] } }
       expect(response).to have_http_status(:unprocessable_content)
