@@ -62,4 +62,4 @@ group :development do
 end
 
 # json 3系だと ActiveSupport 8.0 の Cookie 保存でエラーになるため2系に固定
-gem "json", "~> 2.10"
+gem "json", "~> 3.3"
