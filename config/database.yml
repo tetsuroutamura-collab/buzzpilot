@@ -1,6 +1,6 @@
 # PostgreSQL
 # 開発・テストは docker compose の db コンテナ（または手元のPostgreSQL）を使う。
-# 本番（Render）は DATABASE_URL を使い、cache / queue / cable のテーブルも同じDBに置く。
+# 本番（Render）は DATABASE_URL を使う。Solid Queue / Cache / Cable のテーブルも同じDBに置く。
 default: &default
   adapter: postgresql
   encoding: unicode
@@ -18,15 +18,5 @@ test:
   database: buzzpilot_test
 
 production:
-  primary: &primary_production
-    <<: *default
-    url: <%= ENV["DATABASE_URL"] %>
-  cache:
-    <<: *primary_production
-    migrations_paths: db/cache_migrate
-  queue:
-    <<: *primary_production
-    migrations_paths: db/queue_migrate
-  cable:
-    <<: *primary_production
-    migrations_paths: db/cable_migrate
+  <<: *default
+  url: <%= ENV["DATABASE_URL"] %>
