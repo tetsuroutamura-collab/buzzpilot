@@ -1,0 +1,33 @@
+<article class="bg-white rounded-xl border border-slate-200 p-6" data-controller="clipboard" data-clipboard-text-value="<%= draft.to_copy_text %>">
+  <div class="flex items-center justify-between mb-4">
+    <h2 class="text-lg font-bold"><%= draft.platform_label %></h2>
+    <button type="button" data-action="clipboard#copy" class="px-3 py-1.5 text-sm rounded-md bg-indigo-600 text-white hover:bg-indigo-700 cursor-pointer">
+      <span data-clipboard-target="label">コピー</span>
+    </button>
+  </div>
+
+  <dl class="space-y-4 text-sm">
+    <% if draft.hook.present? %>
+      <div>
+        <dt class="font-semibold text-indigo-700 mb-1"><%= draft.tiktok? ? "冒頭3秒" : "フック" %></dt>
+        <dd class="whitespace-pre-wrap"><%= draft.hook %></dd>
+      </div>
+    <% end %>
+    <div>
+      <dt class="font-semibold text-indigo-700 mb-1"><%= { "x" => "本文", "instagram" => "カルーセル構成", "tiktok" => "台本" }[draft.platform] %></dt>
+      <dd class="whitespace-pre-wrap"><%= draft.body %></dd>
+    </div>
+    <% if draft.caption.present? %>
+      <div>
+        <dt class="font-semibold text-indigo-700 mb-1">キャプション</dt>
+        <dd class="whitespace-pre-wrap"><%= draft.caption %></dd>
+      </div>
+    <% end %>
+    <% if draft.hashtags.present? %>
+      <div>
+        <dt class="font-semibold text-indigo-700 mb-1">ハッシュタグ</dt>
+        <dd class="text-slate-600"><%= draft.hashtags %></dd>
+      </div>
+    <% end %>
+  </dl>
+</article>

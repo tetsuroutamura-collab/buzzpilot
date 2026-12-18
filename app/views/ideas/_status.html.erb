@@ -1,0 +1,15 @@
+<% if idea.in_progress? %>
+  <%# 生成中は5秒ごとに画面を読み直して、終わったら結果を表示する %>
+  <% content_for :head do %>
+    <meta http-equiv="refresh" content="5">
+  <% end %>
+  <div class="flex flex-col items-center gap-3 py-12 text-slate-600">
+    <div class="h-10 w-10 rounded-full border-4 border-indigo-200 border-t-indigo-600 animate-spin"></div>
+    <p class="font-semibold">AIが投稿案を作っています…</p>
+    <p class="text-sm">10〜30秒ほどかかります。このままお待ちください。</p>
+  </div>
+<% elsif idea.failed? %>
+  <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
+    投稿案を作れませんでした。時間をおいて「作り直す」を押してください。
+  </div>
+<% end %>

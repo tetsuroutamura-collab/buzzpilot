@@ -2,7 +2,9 @@ Rails.application.routes.draw do
   devise_for :users
   # ログイン中のユーザー自身のプロフィールだけを扱うので、IDを含まない単数形リソース
   resource :profile, only: %i[new create edit update]
-  resources :ideas, only: %i[new create]
+  resources :ideas, only: %i[index show new create] do
+    resource :regeneration, only: :create, module: :ideas
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

@@ -10,9 +10,22 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_020100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "drafts", force: :cascade do |t|
+    t.bigint "idea_id", null: false
+    t.integer "platform", null: false
+    t.text "hook"
+    t.text "body", null: false
+    t.text "caption"
+    t.string "hashtags"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["idea_id", "platform"], name: "index_drafts_on_idea_id_and_platform", unique: true
+    t.index ["idea_id"], name: "index_drafts_on_idea_id"
+  end
 
   create_table "ideas", force: :cascade do |t|
     t.bigint "user_id", null: false
@@ -21,6 +34,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
     t.string "platforms", default: [], null: false, array: true
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "status", default: 0, null: false
     t.index ["user_id"], name: "index_ideas_on_user_id"
   end
 
@@ -217,6 +231,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_010000) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "drafts", "ideas"
   add_foreign_key "ideas", "users"
   add_foreign_key "profiles", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
