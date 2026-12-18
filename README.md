@@ -253,3 +253,19 @@ Figma：https://www.figma.com/design/rgGpO0FYgvqJWJJ21MA5SV/BuzzPilot-%E7%94%BB%
 [ER図（画像）](docs/er_diagram.png)
 
 ![ER図](docs/er_diagram.png)
+
+---
+
+## 開発環境の起動方法
+
+```bash
+git clone https://github.com/tetsuroutamura-collab/buzzpilot.git
+cd buzzpilot
+docker compose build
+docker compose up
+```
+
+ブラウザで http://localhost:3000 を開きます。
+
+- Ruby 3.3.14 / Rails 8.1 / PostgreSQL 16 / Tailwind CSS
+- 初回の `docker compose up` で、データベースの作成（`bin/rails db:prepare`）まで自動で行います
