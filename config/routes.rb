@@ -2,8 +2,11 @@ Rails.application.routes.draw do
   devise_for :users
   # ログイン中のユーザー自身のプロフィールだけを扱うので、IDを含まない単数形リソース
   resource :profile, only: %i[new create edit update]
-  resources :ideas, only: %i[index show new create] do
+  resources :ideas, only: %i[index show new create destroy] do
     resource :regeneration, only: :create, module: :ideas
+  end
+  resources :drafts, only: %i[edit update] do
+    resources :post_results, only: %i[new create destroy], shallow: true
   end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 

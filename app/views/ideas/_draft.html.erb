@@ -9,12 +9,12 @@
   <dl class="space-y-4 text-sm">
     <% if draft.hook.present? %>
       <div>
-        <dt class="font-semibold text-indigo-700 mb-1"><%= draft.tiktok? ? "冒頭3秒" : "フック" %></dt>
+        <dt class="font-semibold text-indigo-700 mb-1"><%= draft.x? ? "フック" : "冒頭3秒" %></dt>
         <dd class="whitespace-pre-wrap"><%= draft.hook %></dd>
       </div>
     <% end %>
     <div>
-      <dt class="font-semibold text-indigo-700 mb-1"><%= { "x" => "本文", "instagram" => "カルーセル構成", "tiktok" => "台本" }[draft.platform] %></dt>
+      <dt class="font-semibold text-indigo-700 mb-1"><%= { "x" => "本文", "instagram" => "リール構成", "tiktok" => "台本" }[draft.platform] %></dt>
       <dd class="whitespace-pre-wrap"><%= draft.body %></dd>
     </div>
     <% if draft.caption.present? %>
@@ -30,4 +30,30 @@
       </div>
     <% end %>
   </dl>
+
+  <div class="flex gap-4 mt-5 text-sm">
+    <%= link_to "編集", edit_draft_path(draft), class: "text-indigo-600 underline" %>
+    <%= link_to "投稿結果を記録", new_draft_post_result_path(draft), class: "text-indigo-600 underline" %>
+  </div>
+
+  <% if draft.post_results.any? %>
+    <div class="mt-5 border-t border-slate-200 pt-4">
+      <h3 class="text-sm font-semibold mb-2">投稿結果</h3>
+      <ul class="space-y-2 text-xs text-slate-700">
+        <% draft.post_results.sort_by(&:posted_on).reverse_each do |result| %>
+          <li class="flex items-start justify-between gap-2">
+            <div>
+              <p><%= l result.posted_on, format: :short %>｜再生 <%= number_with_delimiter(result.views) %>・いいね <%= number_with_delimiter(result.likes) %>・コメント <%= number_with_delimiter(result.comments_count) %></p>
+              <% if result.memo.present? %>
+                <p class="text-slate-500 whitespace-pre-wrap"><%= result.memo %></p>
+              <% end %>
+            </div>
+            <%= button_to "削除", post_result_path(result), method: :delete,
+                  data: { turbo_confirm: "この投稿結果を削除しますか？" },
+                  class: "text-red-600 underline cursor-pointer" %>
+          </li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
 </article>

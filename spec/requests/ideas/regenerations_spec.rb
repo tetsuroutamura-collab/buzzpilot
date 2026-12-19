@@ -23,4 +23,11 @@ RSpec.describe "Ideas::Regenerations", type: :request do
     post idea_regeneration_path(other_idea)
     expect(response).to have_http_status(:not_found)
   end
+
+  it "投稿結果を記録済みなら作り直せない" do
+    idea = create(:idea, user: user, status: :completed)
+    create(:post_result, draft: create(:draft, idea: idea))
+    post idea_regeneration_path(idea)
+    expect(GenerateDraftsJob).not_to have_been_enqueued
+  end
 end

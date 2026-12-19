@@ -1,6 +1,6 @@
 class IdeasController < ApplicationController
   before_action :authenticate_user!
-  before_action :set_idea, only: %i[show]
+  before_action :set_idea, only: %i[show destroy]
 
   def index
     # 一覧ではideasのカラムだけを使うので、draftsは読み込まない
@@ -8,7 +8,8 @@ class IdeasController < ApplicationController
   end
 
   def show
-    @drafts = @idea.drafts.ordered
+    # 投稿案ごとに投稿結果を表示するので、まとめて読み込む（N+1対策）
+    @drafts = @idea.drafts.ordered.includes(:post_results)
   end
 
   def new
@@ -24,6 +25,11 @@ class IdeasController < ApplicationController
     else
       render :new, status: :unprocessable_content
     end
+  end
+
+  def destroy
+    @idea.destroy!
+    redirect_to ideas_path, notice: "投稿案を削除しました", status: :see_other
   end
 
   private

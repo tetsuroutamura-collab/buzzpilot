@@ -6,12 +6,11 @@ module Ideas
     def create
       idea = current_user.ideas.find(params[:idea_id])
 
-      if idea.in_progress?
-        redirect_to idea_path(idea), alert: "いま投稿案を作っています。終わるまでお待ちください"
+      unless idea.regeneratable?
+        redirect_to idea_path(idea), alert: "生成中、または投稿結果を記録済みのため、作り直せません"
         return
       end
 
-      # 投稿結果の記録（#27）ができたら、記録がある投稿案は作り直せないようにする
       idea.pending!
       GenerateDraftsJob.perform_later(idea)
       redirect_to idea_path(idea), notice: "投稿案を作り直しています。少しお待ちください"
