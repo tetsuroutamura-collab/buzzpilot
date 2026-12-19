@@ -8,11 +8,18 @@
         <p class="text-sm text-slate-600 mt-2 whitespace-pre-wrap"><%= @idea.memo %></p>
       <% end %>
     </div>
-    <% unless @idea.in_progress? %>
-      <%= button_to "作り直す", idea_regeneration_path(@idea),
-            data: { turbo_confirm: "今の投稿案を消して、作り直しますか？" },
-            class: "px-4 py-2 rounded-md border border-indigo-600 text-indigo-600 hover:bg-indigo-50 cursor-pointer" %>
-    <% end %>
+    <div class="flex gap-2">
+      <% if @idea.regeneratable? %>
+        <%= button_to "作り直す", idea_regeneration_path(@idea),
+              data: { turbo_confirm: "今の投稿案を消して、作り直しますか？" },
+              class: "px-4 py-2 rounded-md border border-indigo-600 text-indigo-600 hover:bg-indigo-50 cursor-pointer" %>
+      <% end %>
+      <% unless @idea.in_progress? %>
+        <%= button_to "削除", idea_path(@idea), method: :delete,
+              data: { turbo_confirm: "このテーマと投稿案をすべて削除しますか？" },
+              class: "px-4 py-2 rounded-md border border-red-500 text-red-600 hover:bg-red-50 cursor-pointer" %>
+      <% end %>
+    </div>
   </div>
 
   <%= render "status", idea: @idea %>

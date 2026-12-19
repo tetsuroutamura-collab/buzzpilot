@@ -1,0 +1,23 @@
+<% content_for(:title, "#{@draft.platform_label}の投稿案を編集｜BuzzPilot") %>
+<div class="max-w-2xl mx-auto bg-white rounded-xl border border-slate-200 p-8">
+  <h1 class="text-2xl font-bold mb-1"><%= @draft.platform_label %>の投稿案を編集</h1>
+  <p class="text-sm text-slate-600 mb-6"><%= @draft.idea.title %></p>
+
+  <%= form_with model: @draft, class: "space-y-5" do |f| %>
+    <%= render "shared/error_messages", object: @draft %>
+    <% %i[hook body caption].each do |field| %>
+      <div>
+        <%= f.label field, class: "block text-sm font-medium mb-1" %>
+        <%= f.text_area field, rows: (field == :body ? 10 : 3), class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+      </div>
+    <% end %>
+    <div>
+      <%= f.label :hashtags, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_field :hashtags, class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+    <div class="flex items-center gap-4">
+      <%= f.submit "更新する", class: "flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
+      <%= link_to "キャンセル", idea_path(@draft.idea), class: "text-sm text-slate-600 underline" %>
+    </div>
+  <% end %>
+</div>

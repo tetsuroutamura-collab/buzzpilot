@@ -3,6 +3,8 @@ ja:
     models:
       profile: 発信プロフィール
       idea: テーマ
+      draft: 投稿案
+      post_result: 投稿結果
     attributes:
       profile:
         genre: ジャンル
@@ -13,6 +15,17 @@ ja:
         title: テーマ
         memo: 補足メモ
         platforms: 対象SNS
+      draft:
+        hook: フック
+        body: 本文
+        caption: キャプション
+        hashtags: ハッシュタグ
+      post_result:
+        posted_on: 投稿日
+        views: 再生数
+        likes: いいね数
+        comments_count: コメント数
+        memo: メモ
   # enumの値ごとの日本語名（Profile.enum_label で使う）
   enums:
     profile:

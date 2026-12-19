@@ -1,0 +1,29 @@
+<% content_for(:title, "投稿結果を記録｜BuzzPilot") %>
+<div class="max-w-md mx-auto bg-white rounded-xl border border-slate-200 p-8">
+  <h1 class="text-2xl font-bold mb-1">投稿結果を記録</h1>
+  <p class="text-sm text-slate-600 mb-6"><%= @draft.platform_label %>｜<%= @draft.idea.title %></p>
+
+  <%= form_with model: [ @draft, @post_result ], class: "space-y-5" do |f| %>
+    <%= render "shared/error_messages", object: @post_result %>
+    <div>
+      <%= f.label :posted_on, class: "block text-sm font-medium mb-1" %>
+      <%= f.date_field :posted_on, class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+    <div class="grid grid-cols-3 gap-3">
+      <% %i[views likes comments_count].each do |field| %>
+        <div>
+          <%= f.label field, class: "block text-sm font-medium mb-1" %>
+          <%= f.number_field field, min: 0, class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+        </div>
+      <% end %>
+    </div>
+    <div>
+      <%= f.label :memo, class: "block text-sm font-medium mb-1" %>
+      <%= f.text_area :memo, rows: 3, placeholder: "伸びた理由や、次に試したいことなど", class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
+    </div>
+    <div class="flex items-center gap-4">
+      <%= f.submit "記録する", class: "flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
+      <%= link_to "キャンセル", idea_path(@draft.idea), class: "text-sm text-slate-600 underline" %>
+    </div>
+  <% end %>
+</div>

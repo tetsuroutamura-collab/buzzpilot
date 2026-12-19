@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_19_020100) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_19_030000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -36,6 +36,18 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_020100) do
     t.datetime "updated_at", null: false
     t.integer "status", default: 0, null: false
     t.index ["user_id"], name: "index_ideas_on_user_id"
+  end
+
+  create_table "post_results", force: :cascade do |t|
+    t.bigint "draft_id", null: false
+    t.date "posted_on", null: false
+    t.integer "views", default: 0, null: false
+    t.integer "likes", default: 0, null: false
+    t.integer "comments_count", default: 0, null: false
+    t.text "memo"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["draft_id"], name: "index_post_results_on_draft_id"
   end
 
   create_table "profiles", force: :cascade do |t|
@@ -233,6 +245,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_19_020100) do
 
   add_foreign_key "drafts", "ideas"
   add_foreign_key "ideas", "users"
+  add_foreign_key "post_results", "drafts"
   add_foreign_key "profiles", "users"
   add_foreign_key "solid_queue_batch_executions", "solid_queue_batches", column: "batch_id", on_delete: :cascade
   add_foreign_key "solid_queue_batch_executions", "solid_queue_jobs", column: "job_id", on_delete: :cascade

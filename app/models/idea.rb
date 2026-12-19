@@ -23,6 +23,11 @@ class Idea < ApplicationRecord
     I18n.t("enums.idea.platform.#{platform}")
   end
 
+  # 投稿結果を記録した投稿案は、作り直すと記録が消えてしまうので作り直せない
+  def regeneratable?
+    !in_progress? && !PostResult.joins(:draft).exists?(drafts: { idea_id: id })
+  end
+
   # 生成が終わるまで画面を自動で更新したいとき true
   def in_progress?
     pending? || generating?

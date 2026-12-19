@@ -33,4 +33,20 @@ RSpec.describe Idea, type: :model do
     idea = build(:idea, platforms: [ "", "x", "x", "tiktok" ])
     expect(idea.platforms).to eq %w[x tiktok]
   end
+
+  describe "#regeneratable?" do
+    it "完了していて投稿結果がなければ作り直せる" do
+      expect(build(:idea, status: :completed)).to be_regeneratable
+    end
+
+    it "生成中は作り直せない" do
+      expect(build(:idea, status: :generating)).not_to be_regeneratable
+    end
+
+    it "投稿結果を記録済みなら作り直せない" do
+      idea = create(:idea, status: :completed)
+      create(:post_result, draft: create(:draft, idea: idea))
+      expect(idea).not_to be_regeneratable
+    end
+  end
 end

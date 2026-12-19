@@ -69,5 +69,18 @@ RSpec.describe "Ideas", type: :request do
       post ideas_path, params: { idea: { title: "", platforms: [ "x" ] } }
       expect(response).to have_http_status(:unprocessable_content)
     end
+
+    it "テーマを削除すると投稿案もまとめて消える" do
+      idea = create(:idea, user: user, status: :completed)
+      create(:draft, idea: idea)
+      expect { delete idea_path(idea) }.to change(Draft, :count).by(-1)
+      expect(response).to redirect_to(ideas_path)
+    end
+
+    it "他人のテーマは削除できない" do
+      other_idea = create(:idea)
+      delete idea_path(other_idea)
+      expect(response).to have_http_status(:not_found)
+    end
   end
 end
