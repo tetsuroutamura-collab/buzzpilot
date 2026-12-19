@@ -1,11 +1,17 @@
 ja:
   activerecord:
     models:
+      user: ユーザー
       profile: 発信プロフィール
       idea: テーマ
       draft: 投稿案
       post_result: 投稿結果
     attributes:
+      user:
+        name: ユーザー名
+        email: メールアドレス
+        password: パスワード
+        password_confirmation: パスワード（確認）
       profile:
         genre: ジャンル
         target: ターゲット
@@ -26,6 +32,14 @@ ja:
         likes: いいね数
         comments_count: コメント数
         memo: メモ
+    errors:
+      models:
+        user:
+          attributes:
+            email:
+              # 登録済みかどうかを他人に知られないよう、遠回しな文言にする
+              # （画面では「メールアドレスは使用できません」と表示される）
+              taken: は使用できません
   # enumの値ごとの日本語名（Profile.enum_label で使う）
   enums:
     profile:
