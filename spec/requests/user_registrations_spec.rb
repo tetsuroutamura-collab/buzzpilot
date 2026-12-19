@@ -20,4 +20,25 @@ RSpec.describe "ユーザー登録", type: :request do
     expect { post user_registration_path, params: valid_params }.not_to change(User, :count)
     expect(response).to have_http_status(:unprocessable_content)
   end
+
+  it "名前が空のとき、日本語の項目名でエラーを表示する" do
+    valid_params[:user][:name] = ""
+    post user_registration_path, params: valid_params
+    expect(response.body).to include("ユーザー名を入力してください")
+    expect(response.body).not_to include("Name")
+  end
+
+  it "メールアドレスが空のとき「メールアドレス」と表示する" do
+    valid_params[:user][:email] = ""
+    post user_registration_path, params: valid_params
+    expect(response.body).to include("メールアドレスを入力してください")
+    expect(response.body).not_to include("Eメール")
+  end
+
+  it "登録済みのメールアドレスでは、存在が分からない文言でエラーを表示する" do
+    create(:user, email: "tetsu@example.com")
+    post user_registration_path, params: valid_params
+    expect(response.body).to include("メールアドレスは使用できません")
+    expect(response.body).not_to include("すでに存在します")
+  end
 end
