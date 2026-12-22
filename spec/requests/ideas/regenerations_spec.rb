@@ -30,4 +30,12 @@ RSpec.describe "Ideas::Regenerations", type: :request do
     post idea_regeneration_path(idea)
     expect(GenerateDraftsJob).not_to have_been_enqueued
   end
+
+  it "生成中のまま止まったテーマを作り直せる" do
+    idea = create(:idea, user: user, status: :generating)
+    idea.update_column(:updated_at, 10.minutes.ago)
+    post idea_regeneration_path(idea)
+    expect(idea.reload).to be_pending
+    expect(GenerateDraftsJob).to have_been_enqueued.with(idea)
+  end
 end

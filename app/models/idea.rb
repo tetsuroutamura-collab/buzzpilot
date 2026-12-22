@@ -28,9 +28,22 @@ class Idea < ApplicationRecord
     !in_progress? && !PostResult.joins(:draft).exists?(drafts: { idea_id: id })
   end
 
+  # これより長く「生成中」のままなら、サーバーの再起動などでジョブが失われたとみなす
+  STALLED_AFTER = 3.minutes
+
   # 生成が終わるまで画面を自動で更新したいとき true
   def in_progress?
-    pending? || generating?
+    (pending? || generating?) && !stalled?
+  end
+
+  # 生成中のまま止まってしまったとき true（失敗と同じように扱う）
+  def stalled?
+    (pending? || generating?) && updated_at.present? && updated_at < STALLED_AFTER.ago
+  end
+
+  # 画面で「作れませんでした」と表示するとき true
+  def generation_failed?
+    failed? || stalled?
   end
 
   private

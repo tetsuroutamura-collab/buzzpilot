@@ -25,7 +25,7 @@
               <% end %>
               <% if idea.in_progress? %>
                 <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">作成中</span>
-              <% elsif idea.failed? %>
+              <% elsif idea.generation_failed? %>
                 <span class="px-2 py-0.5 rounded-full bg-red-100 text-red-700">失敗</span>
               <% end %>
             </div>

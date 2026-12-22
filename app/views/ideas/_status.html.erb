@@ -8,7 +8,7 @@
     <p class="font-semibold">AIが投稿案を作っています…</p>
     <p class="text-sm">10〜30秒ほどかかります。このままお待ちください。</p>
   </div>
-<% elsif idea.failed? %>
+<% elsif idea.generation_failed? %>
   <div class="rounded-md bg-red-50 border border-red-200 px-4 py-3 text-sm text-red-700">
     投稿案を作れませんでした。時間をおいて「作り直す」を押してください。
   </div>

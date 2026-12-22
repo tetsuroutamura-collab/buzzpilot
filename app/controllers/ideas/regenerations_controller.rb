@@ -11,7 +11,8 @@ module Ideas
         return
       end
 
-      idea.pending!
+      # 止まっていた（stalled）テーマも作り直せるよう、更新日時も今にする
+      idea.update!(status: :pending, updated_at: Time.current)
       GenerateDraftsJob.perform_later(idea)
       redirect_to idea_path(idea), notice: "投稿案を作り直しています。少しお待ちください"
     end
