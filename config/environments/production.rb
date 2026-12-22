@@ -50,7 +50,11 @@ Rails.application.configure do
   config.cache_store = :solid_cache_store
 
   # Replace the default in-process and non-durable queuing backend for Active Job.
-  config.active_job.queue_adapter = :solid_queue
+  # Renderの無料プラン（メモリ512MB）では、Solid Queueの別プロセスを動かす余裕がない。
+  # ジョブはWebサーバーと同じプロセスのスレッドで動かす（再起動中のジョブは失われるが、
+  # その場合は Idea#stalled? で「失敗」として扱い、作り直せるようにしている）
+  # 同時に動かすジョブは最大2つまで（DBの接続数とメモリを使いすぎないように）
+  config.active_job.queue_adapter = ActiveJob::QueueAdapters::AsyncAdapter.new(min_threads: 1, max_threads: 2)
 
   # Ignore bad email addresses and do not raise email delivery errors.
   # Set this to true and configure the email server for immediate delivery to raise delivery errors.

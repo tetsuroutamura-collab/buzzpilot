@@ -49,4 +49,22 @@ RSpec.describe Idea, type: :model do
       expect(idea).not_to be_regeneratable
     end
   end
+
+  describe "#stalled?" do
+    it "生成中になってから3分以内なら止まっていない" do
+      idea = build(:idea, status: :generating, updated_at: 1.minute.ago)
+      expect(idea).not_to be_stalled
+      expect(idea).to be_in_progress
+    end
+
+    it "3分以上「生成中」のままなら止まったとみなし、失敗として扱う" do
+      idea = build(:idea, status: :generating, updated_at: 4.minutes.ago)
+      expect(idea).to be_stalled
+      expect(idea).to be_generation_failed
+    end
+
+    it "止まったテーマは作り直せる" do
+      expect(build(:idea, status: :generating, updated_at: 4.minutes.ago)).to be_regeneratable
+    end
+  end
 end
