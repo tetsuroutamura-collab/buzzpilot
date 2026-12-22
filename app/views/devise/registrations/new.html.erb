@@ -28,6 +28,10 @@
       <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "w-full rounded-md border border-slate-300 px-3 py-2" %>
     </div>
 
+    <p class="text-xs text-slate-600">
+      「登録する」を押すと、<%= link_to "利用規約", terms_path, class: "text-indigo-600 underline", target: "_blank" %>と<%= link_to "プライバシーポリシー", privacy_path, class: "text-indigo-600 underline", target: "_blank" %>に同意したものとみなします。18歳以上の方のみご利用いただけます。
+    </p>
+
     <%= f.submit "登録する", class: "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
   <% end %>
 
