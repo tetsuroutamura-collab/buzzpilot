@@ -1,3 +1,13 @@
+# カバレッジ測定はアプリのコードを読み込む前に始める必要があるので、一番上に書く
+require "simplecov"
+SimpleCov.start "rails" do
+  enable_coverage :branch # if/else のどちらを通ったかも測る
+  add_filter "/spec/"
+  add_filter "/config/"
+  add_filter "/db/"
+  add_group "Services", "app/services"
+end
+
 # This file is copied to spec/ when you run 'rails generate rspec:install'
 require 'spec_helper'
 ENV['RAILS_ENV'] ||= 'test'
