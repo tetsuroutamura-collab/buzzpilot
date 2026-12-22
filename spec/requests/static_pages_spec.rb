@@ -15,4 +15,28 @@ RSpec.describe "StaticPages", type: :request do
       expect(response.body).to include('name="twitter:card" content="summary_large_image"')
     end
   end
+
+  describe "利用規約・プライバシーポリシー" do
+    it "ログインしていなくても利用規約が表示される" do
+      get terms_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("利用規約", "18歳以上")
+    end
+
+    it "ログインしていなくてもプライバシーポリシーが表示され、AIに送る情報が書かれている" do
+      get privacy_path
+      expect(response).to have_http_status(:ok)
+      expect(response.body).to include("Google Gemini API", "メールアドレス、パスワードは送信しません")
+    end
+
+    it "フッターから2つのページへリンクしている" do
+      get root_path
+      expect(response.body).to include(%(href="#{terms_path}"), %(href="#{privacy_path}"))
+    end
+
+    it "新規登録画面に同意の文言がある" do
+      get new_user_registration_path
+      expect(response.body).to include("に同意したものとみなします")
+    end
+  end
 end
