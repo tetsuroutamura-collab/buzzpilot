@@ -59,6 +59,8 @@ end
 group :test do
   # 外部API（Gemini）への通信をテストで止めて、決まった返事を返させる
   gem "webmock"
+  # テストでどれだけのコードが実行されたか（カバレッジ）を測る
+  gem "simplecov", require: false
 end
 
 group :development do
