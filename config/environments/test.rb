@@ -53,4 +53,11 @@ Rails.application.configure do
 
   # ジョブは実行せずに「登録されたか」だけをテストで確かめる
   config.active_job.queue_adapter = :test
+
+  # Bullet：テスト中にN+1問題が起きたら、エラーにしてテストを失敗させる
+  config.after_initialize do
+    Bullet.enable = true
+    Bullet.bullet_logger = true
+    Bullet.raise = true
+  end
 end
