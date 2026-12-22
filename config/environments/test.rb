@@ -58,6 +58,9 @@ Rails.application.configure do
   config.after_initialize do
     Bullet.enable = true
     Bullet.bullet_logger = true
+    # ログイン中の1人のユーザーのプロフィールを見るだけなので、N+1ではない（誤検知）。
+    # 失敗した登録画面を表示し直すときに Bullet が誤って検知するため、この組み合わせだけ除外する
+    Bullet.add_safelist type: :n_plus_one_query, class_name: "User", association: :profile
     Bullet.raise = true
   end
 end
