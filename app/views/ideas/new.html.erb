@@ -38,8 +38,9 @@
     </fieldset>
 
     <p class="text-xs text-slate-500 leading-relaxed">
-      入力した内容は、投稿案を作るためにAI（Google Gemini API）へ送信されます。
-      API経由で送ったデータはAIの学習には使われません。氏名や連絡先などの個人情報は入力しないでください。
+      入力したテーマ・補足メモ・発信プロフィールは、投稿案を作るためにAI（Google Gemini API）へ送信されます。
+      Googleの製品改善に利用される場合があるため、個人情報や秘密にしたい情報は入力しないでください。
+      詳しくは<%= link_to "プライバシーポリシー", privacy_path, class: "underline" %>をご確認ください。
     </p>
 
     <%= f.submit "保存する", class: "w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2.5 rounded-md cursor-pointer" %>
