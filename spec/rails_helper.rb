@@ -6,6 +6,8 @@ SimpleCov.start "rails" do
   add_filter "/config/"
   add_filter "/db/"
   add_group "Services", "app/services"
+  # カバレッジが90%を下回ったらテストを失敗にする（テストの書き忘れに気づくため）
+  minimum_coverage line: 90, branch: 80
 end
 
 # This file is copied to spec/ when you run 'rails generate rspec:install'
