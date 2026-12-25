@@ -23,7 +23,7 @@ RSpec.describe "Ideas", type: :request do
     it "入力画面と注意書きが表示される" do
       get new_idea_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("AIの学習には使われません")
+      expect(response.body).to include("個人情報や秘密にしたい情報は入力しないでください")
     end
 
     it "テーマを保存できる" do
