@@ -26,7 +26,8 @@ RSpec.describe "StaticPages", type: :request do
     it "ログインしていなくてもプライバシーポリシーが表示され、AIに送る情報が書かれている" do
       get privacy_path
       expect(response).to have_http_status(:ok)
-      expect(response.body).to include("Google Gemini API", "メールアドレス、パスワードは送信しません")
+      expect(response.body).to include("Google Gemini API", "メールアドレス、パスワードは送信しません", "お問い合わせフォーム")
+      expect(response.body).not_to include("確認中")
     end
 
     it "フッターから2つのページへリンクしている" do
