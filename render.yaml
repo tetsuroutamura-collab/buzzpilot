@@ -23,3 +23,8 @@ services:
         value: 0
       - key: RAILS_LOG_TO_STDOUT
         value: "true"
+      # 値はRenderの画面で設定する（GitHubに置かない）
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: SENTRY_DSN
+        sync: false
