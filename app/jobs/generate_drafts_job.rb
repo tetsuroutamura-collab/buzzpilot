@@ -12,6 +12,8 @@ class GenerateDraftsJob < ApplicationJob
     idea.completed!
   rescue GeminiClient::Error, ActiveRecord::RecordInvalid => e
     Rails.logger.error("[GenerateDraftsJob] idea_id=#{idea.id} #{e.class}: #{e.message}")
+    # 失敗はユーザーには「作り直す」で対応してもらうが、原因を調べられるようSentryにも送る
+    Sentry.capture_exception(e, extra: { idea_id: idea.id })
     idea.failed!
   end
 end
