@@ -17,6 +17,13 @@ RSpec.describe GenerateDraftsJob, type: :job do
     expect(idea.reload).to be_failed
   end
 
+  it "AIでエラーが起きるとSentryに記録する" do
+    allow(generator).to receive(:call).and_raise(GeminiClient::Error, "429")
+    allow(Sentry).to receive(:capture_exception)
+    described_class.perform_now(idea)
+    expect(Sentry).to have_received(:capture_exception).with(instance_of(GeminiClient::Error), extra: { idea_id: idea.id })
+  end
+
   it "完了済みなら何もしない" do
     idea.completed!
     described_class.perform_now(idea)
