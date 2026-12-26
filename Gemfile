@@ -20,6 +20,10 @@ gem "tailwindcss-rails"
 gem "jbuilder"
 
 # ユーザー認証
+# 本番のエラーをSentryに送って、気づけるようにする
+gem "sentry-ruby"
+gem "sentry-rails"
+
 gem "devise"
 gem "devise-i18n"
 gem "rails-i18n"
